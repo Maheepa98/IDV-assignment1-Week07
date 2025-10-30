@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PSI Readings</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #333;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Real-time PSI Readings (Singapore)</h1>
+  <table id="psiTable">
+    <thead>
+      <tr>
+        <th>Reading Type</th>
+        <th>Central</th>
+        <th>North</th>
+        <th>South</th>
+        <th>East</th>
+        <th>West</th>
+        <th>National</th>
+      </tr>
+    </thead>
+    <tbody>
+
+    </tbody>
+  </table>
+
+  <script>
+    const apiUrl = 'https://api.data.gov.sg/v1/environment/psi';
+
+    fetch(apiUrl)
+      .then(response => response.json())
+      .then(data => {
+        const readings = data.items[0].readings;
+        const tableBody = document.querySelector('#psiTable tbody');
+
+        for (const readingType in readings) {
+          const row = document.createElement('tr');
+          const firstCell = document.createElement('td');
+          firstCell.textContent = readingType;
+          row.appendChild(firstCell);
+
+          const regions = ['central', 'north', 'south', 'east', 'west', 'national'];
+          regions.forEach(region => {
+            const cell = document.createElement('td');
+            cell.textContent = readings[readingType][region];
+            row.appendChild(cell);
+          });
+
+          tableBody.appendChild(row);
+        }
+      })
+      .catch(error => {
+        console.error('Error fetching PSI data:', error);
+      });
+  </script>
+
+</body>
+</html>
